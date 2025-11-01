@@ -5,10 +5,12 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.ShoppingCart
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.ui.graphics.vector.ImageVector
 
 sealed class NavigationDrawer(
@@ -17,6 +19,9 @@ sealed class NavigationDrawer(
     val unselectedIcon: ImageVector,
     val route: String) {
 
+    data object Welcome : NavigationDrawer("Welcome", Icons.Filled.AccountCircle,
+        Icons.Outlined.AccountCircle, Screen.Welcome.route
+    )
     data object Profile : NavigationDrawer("Profile", Icons.Filled.Home,
         Icons.Outlined.Home, Screen.Profile.route
     )

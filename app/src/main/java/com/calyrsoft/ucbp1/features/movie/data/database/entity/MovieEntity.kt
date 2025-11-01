@@ -16,4 +16,12 @@ data class MovieEntity(
     @ColumnInfo(name = "title")
     var title: String? = "",
 
-    )
+    // Nuevo campo para marcar favorito (Room almacena Boolean como INTEGER)
+    @ColumnInfo(name = "isFavorite")
+    var isFavorite: Boolean = false,
+
+    // Timestamp en millis cuando fue marcado como favorito (nullable)
+    @ColumnInfo(name = "favoritedAt")
+    var favoritedAt: Long? = null
+
+)

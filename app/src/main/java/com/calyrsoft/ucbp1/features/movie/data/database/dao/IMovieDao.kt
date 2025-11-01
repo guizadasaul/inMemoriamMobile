@@ -21,4 +21,15 @@ interface IMovieDao {
 
     @Query("SELECT rate FROM movies WHERE id = :movieId LIMIT 1")
     suspend fun getRatingForMovie(movieId: Int): Int?
+
+    // Nuevas consultas para favoritos
+    @Query("SELECT * FROM movies WHERE isFavorite = 1 ORDER BY favoritedAt DESC")
+    suspend fun getFavorites(): List<MovieEntity>
+
+    @Query("UPDATE movies SET isFavorite = :isFavorite, favoritedAt = :favoritedAt WHERE id = :movieId")
+    suspend fun updateFavorite(movieId: Int, isFavorite: Boolean, favoritedAt: Long?)
+
+    @Query("SELECT * FROM movies WHERE id = :movieId LIMIT 1")
+    suspend fun getMovieById(movieId: Int): MovieEntity?
+
 }

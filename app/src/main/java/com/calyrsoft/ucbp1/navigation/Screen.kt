@@ -8,6 +8,10 @@ sealed class Screen(val route: String) {
     object CardExamples: Screen("card")
     object Dollar: Screen("dollar")
     object PopularMovies: Screen("popularMovies")
+    object Login: Screen("login")
     object MovieDetail: Screen("movieDetail")
     object Atulado: Screen("atulado")
+    object Splash: Screen("splash")
+    object Welcome: Screen("welcome")
+    object Camera: Screen("camera")
 }

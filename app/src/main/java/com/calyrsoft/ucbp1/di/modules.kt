@@ -1,6 +1,7 @@
 package com.calyrsoft.ucbp1.di
 
 import com.calyrsoft.ucbp1.R
+import com.calyrsoft.ucbp1.features.camera.presentation.CameraViewModel
 import com.calyrsoft.ucbp1.features.dollar.data.api.FirebaseService
 import com.calyrsoft.ucbp1.features.dollar.data.database.AppRoomDatabase
 import com.calyrsoft.ucbp1.features.dollar.data.datasource.DollarLocalDataSource
@@ -38,6 +39,11 @@ import com.calyrsoft.ucbp1.features.profile.data.repository.ProfileRepository
 import com.calyrsoft.ucbp1.features.profile.domain.repository.IProfileRepository
 import com.calyrsoft.ucbp1.features.profile.domain.usecase.GetProfileUseCase
 import com.calyrsoft.ucbp1.navigation.NavigationViewModel
+import com.calyrsoft.ucbp1.features.login.data.datasource.LoginRemoteDataSource
+import com.calyrsoft.ucbp1.features.login.data.repository.LoginRepository
+import com.calyrsoft.ucbp1.features.login.domain.repository.ILoginRepository
+import com.calyrsoft.ucbp1.features.login.domain.usecase.LoginUseCase
+import com.calyrsoft.ucbp1.features.login.presentation.LoginViewModel
 import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
@@ -120,6 +126,12 @@ val appModule = module {
     factory { FetchDollarParallelUseCase(get()) }
     viewModel{ DollarViewModel(get(), get(), get()) }
 
+    // Login feature dependencies
+    single { LoginRemoteDataSource() }
+    single<ILoginRepository> { LoginRepository(get()) }
+    factory { LoginUseCase(get()) }
+    viewModel { LoginViewModel(get()) }
+
 
     single(named("apiKey")) {
         androidApplication().getString(R.string.api_key)
@@ -138,9 +150,12 @@ val appModule = module {
     single<IMoviesRepository> { MovieRepository(get(), get()) }
     factory { FetchPopularMoviesUseCase(get()) }
     factory { RateMovieUseCase(get()) }
-    viewModel{ PopularMoviesViewModel(get(), get()) }
+    factory { com.calyrsoft.ucbp1.features.movie.domain.usecase.GetFavoritesUseCase(get()) }
+    factory { com.calyrsoft.ucbp1.features.movie.domain.usecase.ToggleFavoriteUseCase(get()) }
+    viewModel{ PopularMoviesViewModel(get(), get(), get(), get()) }
 
     viewModel { NavigationViewModel() }
+    viewModel { CameraViewModel() }
     single { LoginDataStore(androidContext()) }
     single<IRepositoryDataStore>{RepositoryDataStore(get())}
     factory { GetTokenUseCase(get()) }

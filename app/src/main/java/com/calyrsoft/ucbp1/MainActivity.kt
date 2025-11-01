@@ -8,7 +8,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -39,7 +38,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.calyrsoft.ucbp1.navigation.AppNavigation
@@ -136,9 +134,14 @@ class MainActivity : ComponentActivity() {
         navController.currentBackStackEntryAsState()
         val currentDestination = navBackStackEntry?.destination
         val notShowTopBar =
+            // Hide top bar for movie detail, webview and also for Splash and Welcome screens
             (currentDestination?.route?.startsWith(Screen.MovieDetail.route) == true) ||
-            (currentDestination?.route?.startsWith(Screen.Atulado.route) == true)
+            (currentDestination?.route?.startsWith(Screen.Atulado.route) == true) ||
+            (currentDestination?.route == Screen.Splash.route) ||
+            (currentDestination?.route == Screen.Welcome.route) ||
+            (currentDestination?.route == Screen.Login.route)
         val navigationDrawerItems = listOf(
+            NavigationDrawer.Welcome,
             NavigationDrawer.Profile,
             NavigationDrawer.Dollar,
             NavigationDrawer.Movie,
@@ -221,6 +224,3 @@ class MainActivity : ComponentActivity() {
     }
     }
 }
-
-
-

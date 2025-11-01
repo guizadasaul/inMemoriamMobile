@@ -7,5 +7,7 @@ data class MovieDto(
     val pathUrl: String,
     val title: String,
     val id: Int,
-    val overview: String
+    val overview: String,
+    @SerializedName("genre_ids")
+    val genreIds: List<Int> = emptyList()
 )

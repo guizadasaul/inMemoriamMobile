@@ -20,6 +20,10 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.encodeToString
 import java.net.URLDecoder
 import java.net.URLEncoder
+import com.calyrsoft.ucbp1.features.login.presentation.LoginScreen
+import com.calyrsoft.ucbp1.features.splash.presentation.SplashScreen
+import com.calyrsoft.ucbp1.features.splash.presentation.WelcomeScreen
+import com.calyrsoft.ucbp1.features.camera.presentation.CameraScreen
 
 @Composable
 fun AppNavigation(navigationViewModel: NavigationViewModel, modifier: Modifier, navController: NavHostController) {
@@ -53,9 +57,19 @@ fun AppNavigation(navigationViewModel: NavigationViewModel, modifier: Modifier, 
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Atulado.route,
+        startDestination = Screen.Welcome.route,
         modifier = modifier
     ) {
+        // Splash start destination
+        composable(Screen.Splash.route) {
+            SplashScreen(navController = navController)
+        }
+
+        // Welcome screen shown after splash
+        composable(Screen.Welcome.route) {
+            WelcomeScreen(navController = navController)
+        }
+
         composable(Screen.Github.route) {
             GithubScreen(modifier = Modifier)
         }
@@ -64,6 +78,9 @@ fun AppNavigation(navigationViewModel: NavigationViewModel, modifier: Modifier, 
         }
         composable(Screen.Profile.route) {
             ProfileScreen()
+        }
+        composable(Screen.Login.route) {
+            LoginScreen()
         }
 
         composable(Screen.CardExamples.route) { CardScreen() }
@@ -80,6 +97,11 @@ fun AppNavigation(navigationViewModel: NavigationViewModel, modifier: Modifier, 
                 navController.navigate(
                     "${Screen.MovieDetail.route}/${encodeMovieJson}")
             })
+        }
+
+        // Camera screen
+        composable(Screen.Camera.route) {
+            CameraScreen()
         }
 
         composable(

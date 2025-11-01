@@ -9,7 +9,10 @@ import com.calyrsoft.ucbp1.features.movie.domain.model.MovieModel
 fun MovieModel.toEntity(rate: Int) : MovieEntity {
     return MovieEntity(
         id = id,
-        rate = rate
+        rate = rate,
+        title = title,
+        isFavorite = isFavorite,
+        favoritedAt = favoritedAt
     )
 }
 
@@ -18,6 +21,16 @@ fun MovieDto.toModel(): MovieModel {
         id = id,
         pathUrl = UrlPath("https://image.tmdb.org/t/p/w185" + pathUrl),
         title = title,
-        overview = overview
+        overview = overview,
+        genreIds = genreIds
+    )
+}
+
+// Merge información local (MovieEntity) con el MovieModel remoto
+fun MovieModel.merge(entity: MovieEntity?): MovieModel {
+    return this.copy(
+        rating = entity?.rate ?: this.rating,
+        isFavorite = entity?.isFavorite ?: this.isFavorite,
+        favoritedAt = entity?.favoritedAt ?: this.favoritedAt
     )
 }

@@ -1,1 +1,288 @@
+# ============================================================================
+# GRADLE BUILD SYSTEM
+# ============================================================================
+.gradle/
+build/
+.gradle
+*/build
+*.gradle.backup
+
+# ============================================================================
+# ANDROID STUDIO & INTELLIJ
+# ============================================================================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.DS_Store
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Android Studio specific files
+.idea/caches/
+.idea/dictionaries/
+.idea/encodings.xml
+.idea/libraries/
+.idea/modules.xml
+.idea/vcs.xml
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/inspectionProfiles/profiles_settings.xml
+.idea/misc.xml
+.idea/modules/
+.idea/scopes/
+.idea/shelf
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/projectDictionary.xml
+.idea/jarRepositories.xml
+.idea/.name
+.idea/copyright/
+
+# IDE plugins
+.idea/plugins
+.idea_modules/
+
+# ============================================================================
+# LOCAL CONFIGURATION
+# ============================================================================
+local.properties
+gradle.properties
+
+# ============================================================================
+# ANDROID BUILD OUTPUTS
+# ============================================================================
+*.apk
+*.ap_
+*.aab
+*.aar
+*.dex
+*.class
+bin/
+gen/
+obj/
+
+# Built application files
+/*/build/
+*/build/
+
+# Android generated files
+.metadata
+.gradle
+lint.xml
+
+# ============================================================================
+# SIGNING & KEYSTORE
+# ============================================================================
+.signing/
+*.jks
+*.keystore
+*.gpg
+*.p12
+*.pfx
+
+# ============================================================================
+# FIREBASE & GOOGLE SERVICES
+# ============================================================================
+google-services.json
+GoogleService-Info.plist
+.firebase/
+
+# ============================================================================
+# CRASHLYTICS
+# ============================================================================
+com_crashlytics_export_strings.xml
+crashlytics-build.properties
+fabric.properties
+
+# ============================================================================
+# KOTLIN & KSP
+# ============================================================================
+.kotlin/
+kotlin-profile/
+*.kotlin_module
+.ksp/
+kspCaches/
+
+# ============================================================================
+# NATIVE BUILD
+# ============================================================================
+native/
+cmake-build-*/
+
+# ============================================================================
+# GENERATED & TEMPORARY FILES
+# ============================================================================
+.tmp/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================================================
+# CACHE & LOCKS
+# ============================================================================
+caches/
+.cache/
+*.cache
+*.jceks
+*.p7b
+.cpuprofile
+
+# ============================================================================
+# JUNIT & TESTING
+# ============================================================================
+test-results/
+*.coverage
+.coverage
+
+# ============================================================================
+# GRADLE WRAPPER
+# ============================================================================
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# ============================================================================
+# VERSION CONTROL
+# ============================================================================
+.git/
+.gitignore
+.gitattributes
+.github/
+
+# ============================================================================
+# ENVIRONMENT & SECRETS
+# ============================================================================
+.env
+.env.local
+.env.*.local
+secret_*
+secrets/
+
+# ============================================================================
+# MISC IDE & EDITOR FILES
+# ============================================================================
+.vscode/
+*.code-workspace
+.vim/
+.emacs*
+.netbeans/
+nbproject/
+.nb-gradle/
+.vs/
+.vscode/extensions/
+*.sublime-project
+*.sublime-workspace
+.c9/
+*.swp
+*.swo
+*~
+
+# ============================================================================
+# OS-SPECIFIC
+# ============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Thumbs.db:encryptable
+desktop.ini
+$RECYCLE.BIN/
+.AppleDouble
+.LSOverride
+
+# ============================================================================
+# ANDROID SPECIFIC BUILD ARTIFACTS
+# ============================================================================
+.apt_generated/
+.apt_generated_tests/
+.classpath
+.factorypath
+.mtj.tmp/
+.project
+.settings/
+.springBeans
+.sts4-cache/
+*.class
+*.ctxt
+*.jar
+*.nar
+*.zip
+*.tar.gz
+*.rar
+*.log
+*.pot
+*.properties
+*.sublime-workspace
+*~.nib
+*.swp
+*.swo
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+.gradle/
+.idea/
+*.iml
+*.iws
+*.ipr
+**/build/
+.DS_Store
+.AppleDouble
+.LSOverride
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.LSOverride
+._*
+.AppleDouble
+.AppleDB
+.AppleDesktop
+$RECYCLE.BIN/
+ehthumbs.db
+Thumbs.db
+.gradle
+/local.properties
+/.idea/caches
+/.idea/codeStyles
+/.idea/encodings.xml
+/.idea/gradle.xml
+/.idea/inspectionProfiles
+/.idea/misc.xml
+/.idea/modules.xml
+/.idea/modules
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
 /build
+/captures
+.externalNativeBuild
+.cxx/
+local.properties
+*.iml
+.idea/
+.gradle/
+local.properties
+.cxx/
+.DS_Store
+
